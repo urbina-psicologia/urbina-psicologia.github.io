@@ -371,3 +371,22 @@ p { margin: 0 0 var(--s2); }
   .hero__tulip, .about__tulip, .closing__tulip { transition: rotate 1.2s cubic-bezier(.2,.8,.2,1); transform-origin: bottom center; }
   .hero:hover .hero__tulip, .section--rubor:hover .about__tulip, .closing:hover .closing__tulip { rotate: -4deg; }
 }
+
+/* Etiqueta del nombre: flota sobre la tarjeta */
+@keyframes flotar {
+  0%, 100% { translate: 0 0; rotate: -2deg; }
+  50% { translate: 0 -8px; rotate: -1deg; }
+}
+.tag {
+  top: -20px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  rotate: -2deg;
+  transform-origin: left center;
+  animation: flotar 4s ease-in-out infinite;
+  z-index: 2;
+}
+@media (hover: hover) {
+  .tag { transition: scale .3s ease; }
+  .card--hero:hover .tag { scale: 1.05; }
+}

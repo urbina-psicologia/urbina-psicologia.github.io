@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.replace("no-js","js")</script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 
@@ -27,12 +29,16 @@
       <a href="#" class="header__logo" aria-label="Urbina Psicóloga, inicio">
         <img src="assets/img/logo-ciruela.png" alt="Urbina Psicóloga" width="168" height="52">
       </a>
-      <nav class="nav" aria-label="Principal">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#areas">Áreas</a>
         <a href="#enfoques">Servicios</a>
         <a href="#como-empezar">Cómo empezar</a>
         <a href="#herramientas">Herramientas</a>
+        <a class="btn btn--primary nav__cta" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3lcEixzdgNicYMXQ5IEn7pWabRINdtWy5QLJHZWlESLltpUxg_LQNBJC9Pk5MORxjuYrVw5KYe" target="_blank" rel="noopener">Agenda tu cita</a>
       </nav>
       <a class="btn btn--primary header__cta" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3lcEixzdgNicYMXQ5IEn7pWabRINdtWy5QLJHZWlESLltpUxg_LQNBJC9Pk5MORxjuYrVw5KYe" target="_blank" rel="noopener">Agenda tu cita</a>
     </div>

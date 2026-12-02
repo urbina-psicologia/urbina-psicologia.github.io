@@ -231,3 +231,92 @@ p { margin: 0 0 var(--s2); }
 }
 
 @media (max-width: 640px) { .services { grid-template-columns: 1fr; } }
+
+/* ---------- Movimiento ---------- */
+
+/* Encabezado: se compacta al bajar */
+.header { transition: border-color .3s; }
+.header__inner { transition: min-height .3s ease; }
+.header__logo img { transition: width .3s ease; }
+.header.is-scrolled { border-bottom-color: var(--rosa-empolvado); }
+.header.is-scrolled .header__inner { min-height: 64px; }
+.header.is-scrolled .header__logo img { width: 160px; }
+
+/* Enlaces: subrayado que crece desde el centro */
+.nav a { position: relative; padding: 4px 0; transition: color .2s; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--ciruela); border-radius: 2px;
+  transform: scaleX(0); transition: transform .3s ease;
+}
+.nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
+.nav a.is-active { color: var(--ciruela); font-weight: 700; }
+
+/* Botones: leve elevación al pasar el cursor */
+.btn { transition: background-color .2s, color .2s, border-color .2s, transform .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* Botón de menú (móvil) */
+.menu-btn { display: none; }
+
+@media (max-width: 960px) {
+  .menu-btn {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; margin-left: var(--s1); padding: 10px;
+    background: transparent; border: 0; border-radius: var(--r-sm); cursor: pointer; order: 3;
+  }
+  .menu-btn span { display: block; height: 2px; background: var(--ciruela); border-radius: 2px; transition: transform .3s ease, opacity .2s; }
+  .menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .header__cta { order: 2; }
+  .nav {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    background: var(--blanco); border-bottom: 1px solid var(--rosa-empolvado);
+    padding: var(--s1) var(--s3) var(--s3);
+    clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path .35s ease, visibility 0s linear .35s;
+  }
+  .menu-open .nav { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .35s ease; }
+  .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--rubor); opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s, color .2s; }
+  .nav a::after { display: none; }
+  .menu-open .nav a { opacity: 1; transform: none; }
+  .menu-open .nav a:nth-child(2) { transition-delay: .04s; }
+  .menu-open .nav a:nth-child(3) { transition-delay: .08s; }
+  .menu-open .nav a:nth-child(4) { transition-delay: .12s; }
+  .menu-open .nav a:nth-child(5) { transition-delay: .16s; }
+}
+
+/* Entrada del inicio */
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.js .card--hero, .js .contact-bar, .js .hero__photo { animation: subir .7s ease both; }
+.js .contact-bar { animation-delay: .2s; }
+.js .hero__photo { animation-delay: .15s; }
+.js .stack span { animation: subir .6s ease both; }
+.js .hero .stack span:nth-child(2) { animation-delay: .08s; }
+.js .hero .stack span:nth-child(3) { animation-delay: .16s; }
+.js .hero .stack span:nth-child(4) { animation-delay: .24s; }
+.js .hero__tulip { animation: aparecer 1.4s ease .3s both; }
+
+/* Entradas al hacer scroll */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .closing .stack span { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* CTA dentro del menú: solo en pantallas pequeñas */
+.nav__cta { display: none !important; }
+.header__cta { white-space: nowrap; }
+@media (max-width: 480px) {
+  .header__cta { display: none; }
+  .menu-btn { margin-left: auto; }
+  .nav .nav__cta { display: inline-flex !important; margin-top: var(--s3); border-bottom: 2px solid var(--ciruela); color: var(--blanco); padding: 12px 28px; font-weight: 700; font-size: 16px; }
+}

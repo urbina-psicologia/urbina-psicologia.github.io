@@ -155,6 +155,7 @@ p { margin: 0 0 var(--s2); }
   background: var(--ciruela); color: var(--blanco);
   font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: var(--r-sm);
 }
+.service__link { display: inline-block; margin-top: var(--s1); font-weight: 700; font-size: 15px; color: var(--ciruela); }
 .service h3 { font-size: 22px; font-weight: 700; color: var(--tinta); margin-bottom: var(--s1); }
 
 /* Pasos */
@@ -202,7 +203,8 @@ p { margin: 0 0 var(--s2); }
   .about__photo { width: min(100%, 360px); }
   .about__tulip { width: 120px; right: -40px; bottom: -40px; }
   .closing__tulip { width: 180px; right: -70px; top: auto; bottom: -60px; }
-  .cards, .services, .steps { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr 1fr; }
+  .cards, .steps { grid-template-columns: 1fr; }
   .tools { flex-direction: column; align-items: flex-start; }
   .footer__grid { grid-template-columns: 1fr; }
 }
@@ -227,3 +229,5 @@ p { margin: 0 0 var(--s2); }
 @media (max-width: 600px) {
   .about__tulip, .closing__tulip { display: none; }
 }
+
+@media (max-width: 640px) { .services { grid-template-columns: 1fr; } }

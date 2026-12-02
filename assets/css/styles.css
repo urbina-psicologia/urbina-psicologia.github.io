@@ -320,3 +320,54 @@ p { margin: 0 0 var(--s2); }
   .menu-btn { margin-left: auto; }
   .nav .nav__cta { display: inline-flex !important; margin-top: var(--s3); border-bottom: 2px solid var(--ciruela); color: var(--blanco); padding: 12px 28px; font-weight: 700; font-size: 16px; }
 }
+
+/* ---------- Movimiento al pasar el cursor ---------- */
+.header__inner { align-items: center; }
+.nav { align-items: center; }
+.nav a { line-height: 1.2; }
+
+@media (hover: hover) and (min-width: 961px) {
+  .nav a:hover { transform: translateY(-2px); }
+}
+@media (hover: hover) {
+  /* Logo */
+  .header__logo img { transition: width .3s ease, transform .3s ease; }
+  .header__logo:hover img { transform: rotate(-2deg) scale(1.03); }
+
+  /* Tarjetas: suben y cambian de tono */
+  .card--soft, .service, .steps li {
+    transition: translate .35s cubic-bezier(.2,.8,.2,1), transform .6s ease, background-color .3s, opacity .6s ease;
+  }
+  .card--soft:hover { translate: 0 -8px; background: var(--rosa-empolvado); }
+  .service:hover { translate: 0 -8px; background: var(--rubor); }
+  .service__label { transition: transform .3s ease; }
+  .service:hover .service__label { transform: translateX(4px); }
+
+  /* Pasos: el número gira y se llena */
+  .steps__n { transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .3s, color .3s; }
+  .steps li:hover { translate: 0 -4px; }
+  .steps li:hover .steps__n { transform: rotate(-10deg) scale(1.12); background: var(--ciruela); color: var(--blanco); }
+
+  /* Fotos: acercamiento suave */
+  .hero__photo, .about__photo { transition: scale .6s cubic-bezier(.2,.8,.2,1), transform .6s ease, opacity .6s ease; }
+  .hero__photo:hover, .about__photo:hover { scale: 1.02; }
+
+  /* Barra de contacto e iconos */
+  .contact-bar a svg { transition: transform .3s ease; }
+  .contact-bar a:hover svg { transform: scale(1.2) rotate(-8deg); }
+
+  /* Palabras de la franja */
+  .band-words { cursor: default; }
+
+  /* Enlaces del pie: se deslizan */
+  .footer__links a { transition: transform .25s ease, color .2s; }
+  .footer__links a:hover { transform: translateX(6px); }
+
+  /* Enlace de PsicoConecta */
+  .service__link { transition: transform .25s ease; }
+  .service__link:hover { transform: translateX(4px); }
+
+  /* Tulipanes: se mecen al pasar sobre su sección */
+  .hero__tulip, .about__tulip, .closing__tulip { transition: rotate 1.2s cubic-bezier(.2,.8,.2,1); transform-origin: bottom center; }
+  .hero:hover .hero__tulip, .section--rubor:hover .about__tulip, .closing:hover .closing__tulip { rotate: -4deg; }
+}

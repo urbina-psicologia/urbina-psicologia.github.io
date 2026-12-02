@@ -122,7 +122,7 @@ p { margin: 0 0 var(--s2); }
   background: var(--rosa-empolvado); color: var(--ciruela-profundo);
   font-weight: 700; font-size: 14px;
 }
-.hero__photo { aspect-ratio: 4 / 5; border-radius: 240px 240px 0 0; }
+.hero__photo { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: 240px 240px 0 0; }
 
 /* Franja de áreas */
 .areas-band { padding: var(--s4) 0; text-align: center; border-bottom: 1px solid var(--rubor); }
@@ -137,7 +137,7 @@ p { margin: 0 0 var(--s2); }
 
 /* Sobre mí */
 .about { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; gap: var(--s5); align-items: center; }
-.about__photo { aspect-ratio: 4 / 5; border-radius: 4px var(--r-firma) 4px 4px; background: var(--blanco); }
+.about__photo { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: 4px var(--r-firma) 4px 4px; }
 .about__text { position: relative; z-index: 1; max-width: 560px; }
 .about__text .btn { margin-top: var(--s2); }
 .about__tulip { position: absolute; right: -50px; bottom: -60px; width: 180px; pointer-events: none; }
